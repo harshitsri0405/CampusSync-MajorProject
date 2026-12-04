@@ -19,8 +19,7 @@ import FacultyExamsPage from './FacultyExamsPage.jsx'
 import FacultyPlannerPage from './FacultyPlannerPage.jsx'
 import FacultyTimetablePage from './FacultyTimetablePage.jsx'
 import FacultyAnalyticsPage from './FacultyAnalyticsPage.jsx'
-import FacultyHostelPage from './FacultyHostelPage.jsx'
-import { facultyHostelAccess } from '../api.js'
+import WardenGate from './WardenGate.jsx'
 
 const VIEW_KEY = 'faculty_view'
 
@@ -63,42 +62,22 @@ const PAGES = {
   planner: FacultyPlannerPage,
   timetable: FacultyTimetablePage,
   analytics: FacultyAnalyticsPage,
-  hostel: FacultyHostelPage,
+  hostel: WardenGate,
 }
 
-// The Hostel menu item exists only for wardens. It is added to (or removed from) the shared nav list.
-function syncHostelNav(isWarden) {
-  const at = FACULTY_NAV.findIndex((n) => n.key === 'hostel')
-  if (isWarden && at < 0) {
-    const sample = FACULTY_NAV[0] || {}
-    FACULTY_NAV.push({ key: 'hostel', label: 'Hostel', icon: typeof sample.icon === 'string' ? 'Building2' : Building2 })
-  } else if (!isWarden && at >= 0) {
-    FACULTY_NAV.splice(at, 1)
-  }
+// The Hostel menu item is visible to every faculty member. Opening it asks for the Warden ID and password.
+function ensureHostelNav() {
+  if (FACULTY_NAV.some((n) => n.key === 'hostel')) return
+  const sample = FACULTY_NAV[0] || {}
+  FACULTY_NAV.push({ key: 'hostel', label: 'Hostel', icon: typeof sample.icon === 'string' ? 'Building2' : Building2 })
 }
+ensureHostelNav()
 
 export default function FacultyDashboard({ session, onLogout }) {
-  const [isWarden, setIsWarden] = useState(false)
-  const [accessChecked, setAccessChecked] = useState(false)
   const [view, setView] = useState(() => {
     const saved = sessionStorage.getItem(VIEW_KEY)
     return saved && (saved === 'hostel' || FACULTY_NAV.some((n) => n.key === saved)) ? saved : 'home'
   })
-
-  // Find out whether this faculty account is an active warden.
-  useEffect(() => {
-    let alive = true
-    facultyHostelAccess(session.access_token)
-      .then((r) => { if (alive) { syncHostelNav(!!r.is_warden); setIsWarden(!!r.is_warden) } })
-      .catch(() => { if (alive) { syncHostelNav(false); setIsWarden(false) } })
-      .finally(() => { if (alive) setAccessChecked(true) })
-    return () => { alive = false }
-  }, [session.access_token])
-
-  // A non-warden can never stay on the hostel view.
-  useEffect(() => {
-    if (accessChecked && !isWarden && view === 'hostel') setView('home')
-  }, [accessChecked, isWarden, view])
 
   useEffect(() => {
     sessionStorage.setItem(VIEW_KEY, view)
@@ -106,19 +85,16 @@ export default function FacultyDashboard({ session, onLogout }) {
 
   function handleLogout() {
     sessionStorage.removeItem(VIEW_KEY)
-    syncHostelNav(false)
     onLogout()
   }
 
-  const Page = view === 'hostel' && !isWarden ? null : PAGES[view]
+  const Page = PAGES[view]
   const label = (FACULTY_NAV.find((n) => n.key === view) || {}).label || ''
 
   return (
     <FacultyLayout session={session} view={view} onNavigate={setView} onLogout={handleLogout}>
       {view === 'home' ? (
         <FacultyHomePage session={session} onNavigate={setView} />
-      ) : view === 'hostel' && !isWarden ? (
-        <p className="font-body text-sm text-slate-500">{accessChecked ? 'Hostel access is limited to wardens.' : 'Loading...'}</p>
       ) : Page ? (
         <Page session={session} />
       ) : (

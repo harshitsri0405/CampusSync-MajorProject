@@ -1829,3 +1829,13 @@ export function adminWardenSetActive(token, id, active) {
 export function adminWardenResetPassword(token, id, password) {
   return authedRequest(`/admin/wardens/${id}/password`, token, { method: 'POST', body: JSON.stringify({ password }) })
 }
+
+export function facultyHostelGate(token) {
+  return authedRequest('/faculty/hostel/gate', token)
+}
+export function facultyHostelUnlock(token, values) {
+  return authedRequest('/faculty/hostel/unlock', token, { method: 'POST', body: JSON.stringify(values) })
+}
+export function facultyHostelLock(token) {
+  return authedRequest('/faculty/hostel/lock', token, { method: 'POST' })
+}

@@ -1,15 +1,18 @@
 import uuid
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from .. import models
 from ..database import get_db
 from ..schemas import WardenHostelIn, WardenRoomIn, WardenRoomUpdateIn
+from ..security import verify_password
 from .faculty_common import require_faculty
-from .warden_common import require_warden
+from .warden_common import require_warden, DEMO_OPEN_GATE
 
 router = APIRouter(prefix="/api/faculty/hostel", tags=["faculty-hostel"])
 
@@ -79,12 +82,85 @@ def _check_warden(db: Session, wid: Optional[str]) -> Optional[uuid.UUID]:
     return key
 
 
+# ---------------- Warden verification (gate) ----------------
+class WardenUnlockIn(BaseModel):
+    warden_id: str
+    password: str
+
+
+_FAILS: dict = {}          # faculty id -> (failed attempts, first failure time)
+_LOCK_MINUTES = 5
+_SESSION_MINUTES = 60
+
+
+def _session_of(db: Session, faculty_id):
+    return db.query(models.WardenSession).filter(
+        models.WardenSession.faculty_profile_id == faculty_id
+    ).first()
+
+
 @router.get("/access")
 def access(faculty=Depends(require_faculty), db: Session = Depends(get_db)):
     acc = db.query(W).filter(W.faculty_profile_id == faculty.id, W.is_active.is_(True)).first()
     return {"is_warden": bool(acc)}
 
 
+@router.get("/gate")
+def gate(faculty=Depends(require_faculty), db: Session = Depends(get_db)):
+    if DEMO_OPEN_GATE:
+        return {"unlocked": False, "minutes_left": 0}
+    now = datetime.now(timezone.utc)
+    acc = db.query(W).filter(W.faculty_profile_id == faculty.id, W.is_active.is_(True)).first()
+    ses = _session_of(db, faculty.id)
+    left = int((ses.expires_at - now).total_seconds() // 60) if ses and ses.expires_at > now else 0
+    return {"unlocked": bool(acc and left > 0), "minutes_left": left}
+
+
+@router.post("/unlock")
+def unlock(body: WardenUnlockIn, faculty=Depends(require_faculty), db: Session = Depends(get_db)):
+    if DEMO_OPEN_GATE:
+        # DEMO ONLY: any Warden ID and password is accepted.
+        return {"unlocked": True, "minutes_left": _SESSION_MINUTES}
+
+    now = datetime.now(timezone.utc)
+    cnt, first = _FAILS.get(faculty.id, (0, now))
+    if now - first > timedelta(minutes=_LOCK_MINUTES):
+        cnt, first = 0, now
+    if cnt >= 5:
+        raise HTTPException(status_code=429, detail="Too many attempts. Please try again in a few minutes.")
+
+    acc = db.query(W).filter(W.faculty_profile_id == faculty.id, W.is_active.is_(True)).first()
+    user = db.query(models.User).filter(models.User.id == faculty.user_id).first()
+    ok = bool(
+        acc and user
+        and body.warden_id.strip().upper() == str(faculty.faculty_id).strip().upper()
+        and verify_password(body.password, user.hashed_password)
+    )
+    if not ok:
+        _FAILS[faculty.id] = (cnt + 1, first)
+        raise HTTPException(status_code=403, detail="Invalid Warden ID or password.")
+
+    _FAILS.pop(faculty.id, None)
+    ses = _session_of(db, faculty.id)
+    expires = now + timedelta(minutes=_SESSION_MINUTES)
+    if ses:
+        ses.expires_at = expires
+    else:
+        db.add(models.WardenSession(faculty_profile_id=faculty.id, expires_at=expires))
+    db.commit()
+    return {"unlocked": True, "minutes_left": _SESSION_MINUTES}
+
+
+@router.post("/lock")
+def lock(faculty=Depends(require_faculty), db: Session = Depends(get_db)):
+    ses = _session_of(db, faculty.id)
+    if ses:
+        db.delete(ses)
+        db.commit()
+    return {"unlocked": False}
+
+
+# ---------------- Dashboard ----------------
 @router.get("/dashboard")
 def dashboard(warden=Depends(require_warden), db: Session = Depends(get_db)):
     occ = _occ_map(db)

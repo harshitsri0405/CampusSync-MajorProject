@@ -1437,3 +1437,9 @@ class WardenAllocation(Base):
     created_by: Mapped[str] = mapped_column(String(100), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
+class WardenSession(Base):
+    __tablename__ = "warden_sessions"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    faculty_profile_id: Mapped[uuid.UUID] = mapped_column(unique=True, index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
