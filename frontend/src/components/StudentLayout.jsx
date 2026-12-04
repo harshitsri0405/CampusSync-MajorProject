@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import NotificationBell from './NotificationBell.jsx'
+import notificationBell from './notificationBell.jsx'
 import {
   Home,
   User,
