@@ -7,7 +7,7 @@ from .auth import get_current_user
 from .faculty_common import require_faculty
 
 from datetime import datetime, timezone
-DEMO_OPEN_GATE = True   # DEMO ONLY: any faculty can open Hostel with any ID/password. Set to False after the demo.
+DEMO_OPEN_GATE = False  # DEMO ONLY: any faculty can open Hostel with any ID/password. Set to False after the demo.
 def require_warden(faculty=Depends(require_faculty), db: Session = Depends(get_db)):
     if DEMO_OPEN_GATE:
         return faculty
