@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import notificationBell from './notificationBell.jsx'
+import NotificationBell from './notificationBell.jsx'
 import {
   Home,
   User,
@@ -159,7 +159,6 @@ export default function StudentLayout({ session, view, onNavigate, onLogout, pho
           </button>
           <h1 className="font-display text-lg text-slate-900">{current ? current.label : 'Student'}</h1>
           <div className="ml-auto flex items-center gap-3">
-
             <NotificationBell token={session.access_token} onNavigate={go} />
             <span className="hidden sm:block font-body text-sm text-slate-600">{session.display_name}</span>
             <StudentAvatar name={session.display_name} photoUrl={photoUrl} size={32} />
