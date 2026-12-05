@@ -1,6 +1,6 @@
 fastapi
 uvicorn[standard]
-SQLAlchemy>=2.0
+SQLAlchemy==2.0.51
 psycopg2-binary
 pydantic>=2
 python-jose[cryptography]==3.5.0
