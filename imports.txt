@@ -1,0 +1,903 @@
+app\database.py:import os
+app\database.py:from sqlalchemy import create_engine
+app\database.py:from sqlalchemy.orm import sessionmaker, declarative_base
+app\database.py:from dotenv import load_dotenv
+app\database.py:import re
+app\main.py:from fastapi import FastAPI
+app\main.py:from fastapi.middleware.cors import CORSMiddleware
+app\main.py:from app.routers import admin_exams, admin_results
+app\main.py:from app.database import Base, engine
+app\main.py:from app import models  # noqa: F401  (ensures models are registered before create_all)
+app\main.py:from app.routers import auth, student, attendance, results, timetable
+app\main.py:from app.routers import auth, student, attendance, results, timetable, assignments, fees, library, notices, syllabus, gallery, mentor, complaints, placement, photo, payments, notifications, admin_content
+app\main.py:from .routers import qr_attendance
+app\main.py:from .routers import documents
+app\main.py:from .routers import analytics
+app\main.py:from .routers import leave
+app\main.py:from app.routers import hostel
+app\main.py:from .routers import admin_dashboard, admin_institution
+app\main.py:from .routers import admin_departments
+app\main.py:from .routers import admin_courses
+app\main.py:from .routers import admin_subjects
+app\main.py:from app.routers import admin_faculty
+app\main.py:from app.routers import admin_students
+app\main.py:from app.routers import admin_academic
+app\main.py:from app.routers import admin_timetable
+app\main.py:from app.routers import admin_fees
+app\main.py:from app.routers import admin_attendance
+app\main.py:from app.routers import admin_notices
+app\main.py:from app.routers import admin_syllabus
+app\main.py:from app.routers import admin_library
+app\main.py:from app.routers import admin_placement
+app\main.py:from app.routers import admin_complaints
+app\main.py:from app.routers import admin_mentor
+app\main.py:from app.routers import admin_gallery
+app\main.py:from app.routers import admin_reports
+app\main.py:from app.routers import admin_settings
+app\main.py:from app.routers import faculty_dashboard, faculty_profile, faculty_classes
+app\main.py:from app.routers import faculty_attendance
+app\main.py:from app.routers import faculty_marks
+app\main.py:from .routers import faculty_face
+app\main.py:from app.routers import faculty_assignments
+app\main.py:from app.routers import faculty_notices
+app\main.py:from app.routers import faculty_mentor
+app\main.py:from app.routers import faculty_complaints
+app\main.py:from app.routers import faculty_materials, student_materials
+app\main.py:from app.routers import faculty_qr, student_qr_scan
+app\main.py:from app.routers import student_common  # iski zarurat nahi, sirf import hone se chalta hai
+app\main.py:from app.routers import faculty_materials, student_materials, faculty_qr, student_qr_scan
+app\main.py:from app.routers import faculty_examcopies, faculty_taskfiles, student_files
+app\main.py:from .routers import faculty_exams, student_exams
+app\main.py:from app.routers import faculty_planner
+app\main.py:from app.routers import faculty_timetable
+app\main.py:from app.routers import faculty_analytics
+app\main.py:from .routers import admin_wardens, faculty_hostel
+app\models.py:import enum
+app\models.py:import uuid
+app\models.py:from datetime import date, datetime, timezone
+app\models.py:from sqlalchemy import Column, String, DateTime, Date, Time, Integer, Float, Boolean, ForeignKey, Text , UniqueConstraint, Enum as SAEnum, func
+app\models.py:from sqlalchemy.dialects.postgresql import UUID
+app\models.py:from sqlalchemy.orm import relationship
+app\models.py:from sqlalchemy.orm import relationship, Session, Mapped, mapped_column
+app\models.py:from app.database import Base
+app\models.py:from typing import Optional
+app\models.py:from sqlalchemy import Boolean, UniqueConstraint
+app\models.py:from sqlalchemy import Boolean, Date, Float
+app\notify.py:from datetime import datetime, timezone
+app\notify.py:from app import models
+app\pdf_utils.py:from io import BytesIO
+app\pdf_utils.py:from xml.sax.saxutils import escape
+app\pdf_utils.py:from reportlab.lib import colors
+app\pdf_utils.py:from reportlab.lib.pagesizes import A4
+app\pdf_utils.py:from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+app\pdf_utils.py:from reportlab.lib.units import mm
+app\pdf_utils.py:from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+app\routers\admin_academic.py:import os
+app\routers\admin_academic.py:import uuid
+app\routers\admin_academic.py:from datetime import date
+app\routers\admin_academic.py:from typing import Optional
+app\routers\admin_academic.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_academic.py:from sqlalchemy import func
+app\routers\admin_academic.py:from sqlalchemy.orm import Session
+app\routers\admin_academic.py:from app import models, schemas
+app\routers\admin_academic.py:from app.database import get_db
+app\routers\admin_academic.py:from .admin_common import log_activity, require_admin
+app\routers\admin_attendance.py:import os
+app\routers\admin_attendance.py:import re
+app\routers\admin_attendance.py:import uuid
+app\routers\admin_attendance.py:from datetime import date, timedelta
+app\routers\admin_attendance.py:from typing import Optional
+app\routers\admin_attendance.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_attendance.py:from sqlalchemy import func
+app\routers\admin_attendance.py:from sqlalchemy.orm import Session
+app\routers\admin_attendance.py:from app import models
+app\routers\admin_attendance.py:from app.database import get_db
+app\routers\admin_attendance.py:from .admin_common import log_activity, require_admin
+app\routers\admin_common.py:from typing import Optional
+app\routers\admin_common.py:from fastapi import Depends, HTTPException
+app\routers\admin_common.py:from sqlalchemy import func
+app\routers\admin_common.py:from sqlalchemy.orm import Session
+app\routers\admin_common.py:from .. import models
+app\routers\admin_common.py:from .auth import get_current_user
+app\routers\admin_complaints.py:import os
+app\routers\admin_complaints.py:import uuid
+app\routers\admin_complaints.py:from datetime import datetime, timedelta, timezone
+app\routers\admin_complaints.py:from pathlib import Path
+app\routers\admin_complaints.py:from typing import Optional
+app\routers\admin_complaints.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_complaints.py:from fastapi.responses import FileResponse
+app\routers\admin_complaints.py:from sqlalchemy import case, func
+app\routers\admin_complaints.py:from sqlalchemy.orm import Session
+app\routers\admin_complaints.py:from app import models, schemas
+app\routers\admin_complaints.py:from app.database import get_db
+app\routers\admin_complaints.py:from .admin_common import admin_name, log_activity, require_admin
+app\routers\admin_content.py:import re
+app\routers\admin_content.py:import uuid
+app\routers\admin_content.py:from datetime import datetime
+app\routers\admin_content.py:from pathlib import Path
+app\routers\admin_content.py:from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+app\routers\admin_content.py:from sqlalchemy import func
+app\routers\admin_content.py:from sqlalchemy.orm import Session
+app\routers\admin_content.py:from app.database import get_db
+app\routers\admin_content.py:from app import models, schemas
+app\routers\admin_content.py:from app.routers.auth import get_current_user
+app\routers\admin_content.py:from app.routers.library import EBOOK_DIR, _ebook_out
+app\routers\admin_courses.py:import uuid
+app\routers\admin_courses.py:from datetime import datetime
+app\routers\admin_courses.py:from typing import Optional
+app\routers\admin_courses.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_courses.py:from sqlalchemy import or_
+app\routers\admin_courses.py:from sqlalchemy.orm import Session
+app\routers\admin_courses.py:from .. import models, schemas
+app\routers\admin_courses.py:from ..database import get_db
+app\routers\admin_courses.py:from .admin_common import log_activity, model_by_table, require_admin
+app\routers\admin_dashboard.py:from typing import Optional
+app\routers\admin_dashboard.py:from fastapi import APIRouter, Depends, Query
+app\routers\admin_dashboard.py:from sqlalchemy import or_
+app\routers\admin_dashboard.py:from sqlalchemy.orm import Session
+app\routers\admin_dashboard.py:from .. import models, schemas
+app\routers\admin_dashboard.py:from ..database import get_db
+app\routers\admin_dashboard.py:from .admin_common import require_admin, safe_count
+app\routers\admin_departments.py:import uuid
+app\routers\admin_departments.py:from datetime import datetime
+app\routers\admin_departments.py:from typing import Optional
+app\routers\admin_departments.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_departments.py:from sqlalchemy import or_
+app\routers\admin_departments.py:from sqlalchemy.orm import Session
+app\routers\admin_departments.py:from .. import models, schemas
+app\routers\admin_departments.py:from ..database import get_db
+app\routers\admin_departments.py:from .admin_common import log_activity, model_by_table, require_admin
+app\routers\admin_exams.py:import os
+app\routers\admin_exams.py:import uuid
+app\routers\admin_exams.py:from datetime import date, time, timedelta
+app\routers\admin_exams.py:from typing import Optional
+app\routers\admin_exams.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_exams.py:from sqlalchemy import func
+app\routers\admin_exams.py:from sqlalchemy.orm import Session
+app\routers\admin_exams.py:from app import models, schemas
+app\routers\admin_exams.py:from app.database import get_db
+app\routers\admin_exams.py:from .admin_common import log_activity, require_admin
+app\routers\admin_faculty.py:import os
+app\routers\admin_faculty.py:import uuid
+app\routers\admin_faculty.py:from datetime import date, datetime
+app\routers\admin_faculty.py:from typing import Optional
+app\routers\admin_faculty.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_faculty.py:from sqlalchemy import func, or_
+app\routers\admin_faculty.py:from sqlalchemy.orm import Session
+app\routers\admin_faculty.py:from app import models, schemas
+app\routers\admin_faculty.py:from app.database import get_db
+app\routers\admin_faculty.py:from app.security import hash_password
+app\routers\admin_faculty.py:from .admin_common import log_activity, require_admin
+app\routers\admin_fees.py:import os
+app\routers\admin_fees.py:import re
+app\routers\admin_fees.py:import uuid
+app\routers\admin_fees.py:from datetime import date, timedelta
+app\routers\admin_fees.py:from typing import Optional
+app\routers\admin_fees.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_fees.py:from sqlalchemy import func
+app\routers\admin_fees.py:from sqlalchemy.orm import Session
+app\routers\admin_fees.py:from app import models, schemas
+app\routers\admin_fees.py:from app.database import get_db
+app\routers\admin_fees.py:from .admin_common import admin_name, log_activity, require_admin
+app\routers\admin_gallery.py:import os
+app\routers\admin_gallery.py:import uuid
+app\routers\admin_gallery.py:from datetime import date
+app\routers\admin_gallery.py:from pathlib import Path
+app\routers\admin_gallery.py:from typing import List, Optional
+app\routers\admin_gallery.py:from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
+app\routers\admin_gallery.py:from fastapi.responses import FileResponse
+app\routers\admin_gallery.py:from sqlalchemy import func
+app\routers\admin_gallery.py:from sqlalchemy.orm import Session
+app\routers\admin_gallery.py:from app import models, schemas
+app\routers\admin_gallery.py:from app.database import get_db
+app\routers\admin_gallery.py:from .admin_common import log_activity, require_admin
+app\routers\admin_institution.py:from datetime import datetime
+app\routers\admin_institution.py:from fastapi import APIRouter, Depends
+app\routers\admin_institution.py:from sqlalchemy.orm import Session
+app\routers\admin_institution.py:from .. import models, schemas
+app\routers\admin_institution.py:from ..database import get_db
+app\routers\admin_institution.py:from .admin_common import log_activity, require_admin
+app\routers\admin_library.py:import os
+app\routers\admin_library.py:import uuid
+app\routers\admin_library.py:from datetime import date, timedelta
+app\routers\admin_library.py:from typing import Optional
+app\routers\admin_library.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_library.py:from sqlalchemy import func
+app\routers\admin_library.py:from sqlalchemy.orm import Session
+app\routers\admin_library.py:from app import models, schemas
+app\routers\admin_library.py:from app.database import get_db
+app\routers\admin_library.py:from .admin_common import admin_name, log_activity, require_admin
+app\routers\admin_library.py:from .admin_settings import get_setting
+app\routers\admin_mentor.py:import os
+app\routers\admin_mentor.py:import re
+app\routers\admin_mentor.py:import uuid
+app\routers\admin_mentor.py:from typing import Optional
+app\routers\admin_mentor.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_mentor.py:from sqlalchemy import func
+app\routers\admin_mentor.py:from sqlalchemy.orm import Session
+app\routers\admin_mentor.py:from app import models, schemas
+app\routers\admin_mentor.py:from app.database import get_db
+app\routers\admin_mentor.py:from .admin_common import log_activity, require_admin
+app\routers\admin_mentor.py:from .admin_settings import get_setting
+app\routers\admin_notices.py:import os
+app\routers\admin_notices.py:import uuid
+app\routers\admin_notices.py:from datetime import date, timedelta
+app\routers\admin_notices.py:from typing import Optional
+app\routers\admin_notices.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_notices.py:from sqlalchemy import func
+app\routers\admin_notices.py:from sqlalchemy.orm import Session
+app\routers\admin_notices.py:from app import models, schemas
+app\routers\admin_notices.py:from app.database import get_db
+app\routers\admin_notices.py:from .admin_common import admin_name, log_activity, require_admin
+app\routers\admin_placement.py:import os
+app\routers\admin_placement.py:import uuid
+app\routers\admin_placement.py:from datetime import date, datetime, timedelta, timezone
+app\routers\admin_placement.py:from typing import Optional
+app\routers\admin_placement.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_placement.py:from sqlalchemy import func
+app\routers\admin_placement.py:from sqlalchemy.orm import Session
+app\routers\admin_placement.py:from app import models, schemas
+app\routers\admin_placement.py:from app.database import get_db
+app\routers\admin_placement.py:from .admin_common import log_activity, require_admin
+app\routers\admin_reports.py:import csv
+app\routers\admin_reports.py:import io
+app\routers\admin_reports.py:import re
+app\routers\admin_reports.py:import uuid
+app\routers\admin_reports.py:from datetime import date, datetime, timezone
+app\routers\admin_reports.py:from types import SimpleNamespace
+app\routers\admin_reports.py:from typing import Optional
+app\routers\admin_reports.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_reports.py:from fastapi.responses import Response
+app\routers\admin_reports.py:from sqlalchemy import case, func
+app\routers\admin_reports.py:from sqlalchemy.orm import Session
+app\routers\admin_reports.py:from app import models
+app\routers\admin_reports.py:from app.database import get_db
+app\routers\admin_reports.py:from .admin_common import log_activity, require_admin
+app\routers\admin_reports.py:from .admin_fees import _paid_map, _totals
+app\routers\admin_reports.py:from .admin_settings import get_setting
+app\routers\admin_results.py:import os
+app\routers\admin_results.py:import re
+app\routers\admin_results.py:import uuid
+app\routers\admin_results.py:from typing import Optional
+app\routers\admin_results.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_results.py:from sqlalchemy import func
+app\routers\admin_results.py:from sqlalchemy.orm import Session
+app\routers\admin_results.py:from app import models, schemas
+app\routers\admin_results.py:from app.database import get_db
+app\routers\admin_results.py:from .admin_common import admin_name, log_activity, require_admin
+app\routers\admin_settings.py:from datetime import datetime, timezone
+app\routers\admin_settings.py:from typing import Dict, Optional
+app\routers\admin_settings.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\admin_settings.py:from pydantic import BaseModel
+app\routers\admin_settings.py:from sqlalchemy.orm import Session
+app\routers\admin_settings.py:from app import models
+app\routers\admin_settings.py:from app.database import get_db
+app\routers\admin_settings.py:from .admin_common import log_activity, require_admin
+app\routers\admin_students.py:import csv
+app\routers\admin_students.py:import io
+app\routers\admin_students.py:import os
+app\routers\admin_students.py:import re
+app\routers\admin_students.py:import uuid
+app\routers\admin_students.py:from typing import List, Optional
+app\routers\admin_students.py:from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
+app\routers\admin_students.py:from fastapi.responses import Response
+app\routers\admin_students.py:from pydantic import ValidationError
+app\routers\admin_students.py:from sqlalchemy import func, or_
+app\routers\admin_students.py:from sqlalchemy.orm import Session
+app\routers\admin_students.py:from app import models, schemas
+app\routers\admin_students.py:from app.database import get_db
+app\routers\admin_students.py:from app.security import hash_password
+app\routers\admin_students.py:from .admin_common import log_activity, require_admin
+app\routers\admin_students.py:IMPORT_MAX_ROWS = 200
+app\routers\admin_students.py:IMPORT_MAX_BYTES = 2 * 1024 * 1024
+app\routers\admin_subjects.py:import uuid
+app\routers\admin_subjects.py:from datetime import datetime
+app\routers\admin_subjects.py:from typing import Optional
+app\routers\admin_subjects.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_subjects.py:from sqlalchemy import or_
+app\routers\admin_subjects.py:from sqlalchemy.orm import Session
+app\routers\admin_subjects.py:from .. import models, schemas
+app\routers\admin_subjects.py:from ..database import get_db
+app\routers\admin_subjects.py:from .admin_common import log_activity, model_by_table, require_admin
+app\routers\admin_syllabus.py:import os
+app\routers\admin_syllabus.py:import uuid
+app\routers\admin_syllabus.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_syllabus.py:from sqlalchemy import func
+app\routers\admin_syllabus.py:from sqlalchemy.orm import Session
+app\routers\admin_syllabus.py:from app import models, schemas
+app\routers\admin_syllabus.py:from app.database import get_db
+app\routers\admin_syllabus.py:from .admin_common import log_activity, require_admin
+app\routers\admin_timetable.py:import os
+app\routers\admin_timetable.py:import uuid
+app\routers\admin_timetable.py:from datetime import time
+app\routers\admin_timetable.py:from typing import Optional
+app\routers\admin_timetable.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\admin_timetable.py:from sqlalchemy import func
+app\routers\admin_timetable.py:from sqlalchemy.orm import Session
+app\routers\admin_timetable.py:from app import models, schemas
+app\routers\admin_timetable.py:from app.database import get_db
+app\routers\admin_timetable.py:from .admin_common import log_activity, require_admin
+app\routers\admin_wardens.py:import uuid
+app\routers\admin_wardens.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\admin_wardens.py:from sqlalchemy.orm import Session
+app\routers\admin_wardens.py:from .. import models
+app\routers\admin_wardens.py:from ..database import get_db
+app\routers\admin_wardens.py:from ..schemas import AdminWardenActiveIn, AdminWardenCreateIn, AdminWardenPasswordIn
+app\routers\admin_wardens.py:from ..security import hash_password
+app\routers\admin_wardens.py:from .warden_common import require_admin_user
+app\routers\analytics.py:import math
+app\routers\analytics.py:import numpy as np
+app\routers\analytics.py:import pandas as pd
+app\routers\analytics.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\analytics.py:from sklearn.linear_model import LinearRegression
+app\routers\analytics.py:from sqlalchemy.orm import Session
+app\routers\analytics.py:from .. import models, schemas
+app\routers\analytics.py:from ..database import get_db
+app\routers\analytics.py:from .auth import get_current_user
+app\routers\analytics.py:from .student import _require_student
+app\routers\assignments.py:import os
+app\routers\assignments.py:import uuid
+app\routers\assignments.py:from datetime import datetime, timedelta, timezone
+app\routers\assignments.py:from pathlib import Path
+app\routers\assignments.py:from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+app\routers\assignments.py:from fastapi.responses import FileResponse
+app\routers\assignments.py:from sqlalchemy.orm import Session
+app\routers\assignments.py:from app.database import get_db
+app\routers\assignments.py:from app import models, schemas
+app\routers\assignments.py:from app.routers.auth import get_current_user
+app\routers\assignments.py:from app.routers.student import _require_student
+app\routers\assignments.py:from app.routers.timetable import _class_filter, _norm
+app\routers\attendance.py:import calendar
+app\routers\attendance.py:import os
+app\routers\attendance.py:import random
+app\routers\attendance.py:from collections import defaultdict
+app\routers\attendance.py:from datetime import date, timedelta
+app\routers\attendance.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\attendance.py:from sqlalchemy import func
+app\routers\attendance.py:from sqlalchemy.orm import Session
+app\routers\attendance.py:from app.database import get_db
+app\routers\attendance.py:from app import models, schemas
+app\routers\attendance.py:from app.routers.auth import get_current_user
+app\routers\attendance.py:from app.routers.student import _require_student
+app\routers\auth.py:from fastapi import APIRouter, Depends, HTTPException, status
+app\routers\auth.py:from fastapi.security import OAuth2PasswordBearer
+app\routers\auth.py:from sqlalchemy.orm import Session
+app\routers\auth.py:from app.database import get_db
+app\routers\auth.py:from app import models, schemas
+app\routers\auth.py:from app.security import (
+app\routers\complaints.py:import os
+app\routers\complaints.py:import uuid
+app\routers\complaints.py:from collections import defaultdict
+app\routers\complaints.py:from datetime import datetime, timedelta, timezone
+app\routers\complaints.py:from pathlib import Path
+app\routers\complaints.py:from app.notify import notify
+app\routers\complaints.py:from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+app\routers\complaints.py:from fastapi.responses import FileResponse
+app\routers\complaints.py:from sqlalchemy import func
+app\routers\complaints.py:from sqlalchemy.orm import Session
+app\routers\complaints.py:from app.database import get_db
+app\routers\complaints.py:from app import models, schemas
+app\routers\complaints.py:from app.routers.auth import get_current_user
+app\routers\complaints.py:from app.routers.student import _require_student
+app\routers\documents.py:import os
+app\routers\documents.py:import uuid
+app\routers\documents.py:from datetime import datetime
+app\routers\documents.py:from pathlib import Path
+app\routers\documents.py:from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+app\routers\documents.py:from fastapi.responses import FileResponse
+app\routers\documents.py:from sqlalchemy.orm import Session
+app\routers\documents.py:from .. import models, schemas
+app\routers\documents.py:from ..database import get_db
+app\routers\documents.py:from .auth import get_current_user
+app\routers\documents.py:from .student import _require_student
+app\routers\faculty_analytics.py:import csv
+app\routers\faculty_analytics.py:import io
+app\routers\faculty_analytics.py:import re
+app\routers\faculty_analytics.py:import uuid
+app\routers\faculty_analytics.py:from datetime import date, datetime, timezone
+app\routers\faculty_analytics.py:from typing import Optional
+app\routers\faculty_analytics.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\faculty_analytics.py:from fastapi.responses import Response
+app\routers\faculty_analytics.py:from sqlalchemy import case, func
+app\routers\faculty_analytics.py:from sqlalchemy.orm import Session
+app\routers\faculty_analytics.py:from .. import models
+app\routers\faculty_analytics.py:from ..database import get_db
+app\routers\faculty_analytics.py:from .admin_settings import get_setting
+app\routers\faculty_analytics.py:from .faculty_attendance import _class_out, _safe, _students, _subject_is
+app\routers\faculty_analytics.py:from .faculty_common import my_assignment, require_faculty
+app\routers\faculty_analytics.py:from .faculty_qr import IST
+app\routers\faculty_assignments.py:import csv
+app\routers\faculty_assignments.py:import io
+app\routers\faculty_assignments.py:import re
+app\routers\faculty_assignments.py:import uuid
+app\routers\faculty_assignments.py:from datetime import datetime, timedelta, timezone
+app\routers\faculty_assignments.py:from pathlib import Path
+app\routers\faculty_assignments.py:from typing import Optional
+app\routers\faculty_assignments.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\faculty_assignments.py:from fastapi.responses import FileResponse, Response
+app\routers\faculty_assignments.py:from sqlalchemy import func
+app\routers\faculty_assignments.py:from sqlalchemy.orm import Session
+app\routers\faculty_assignments.py:from app import models, schemas
+app\routers\faculty_assignments.py:from app.database import get_db
+app\routers\faculty_assignments.py:from app.notify import notify
+app\routers\faculty_assignments.py:from .faculty_common import my_assignment, norm, require_faculty, students_by_class
+app\routers\faculty_attendance.py:import csv
+app\routers\faculty_attendance.py:import io
+app\routers\faculty_attendance.py:import re
+app\routers\faculty_attendance.py:import uuid
+app\routers\faculty_attendance.py:from calendar import monthrange
+app\routers\faculty_attendance.py:from datetime import date, timedelta
+app\routers\faculty_attendance.py:from typing import Optional
+app\routers\faculty_attendance.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\faculty_attendance.py:from fastapi.responses import Response
+app\routers\faculty_attendance.py:from sqlalchemy import case, func
+app\routers\faculty_attendance.py:from sqlalchemy.orm import Session
+app\routers\faculty_attendance.py:from app import models, schemas
+app\routers\faculty_attendance.py:from app.database import get_db
+app\routers\faculty_attendance.py:from .admin_settings import get_setting
+app\routers\faculty_attendance.py:from .faculty_common import my_assignment, norm, require_faculty, students_by_class
+app\routers\faculty_classes.py:import os
+app\routers\faculty_classes.py:from typing import Optional
+app\routers\faculty_classes.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\faculty_classes.py:from sqlalchemy.orm import Session
+app\routers\faculty_classes.py:from app import models
+app\routers\faculty_classes.py:from app.database import get_db
+app\routers\faculty_classes.py:from .faculty_common import class_key, my_assignment, norm, require_faculty, students_by_class
+app\routers\faculty_common.py:import re
+app\routers\faculty_common.py:import uuid
+app\routers\faculty_common.py:from typing import Optional
+app\routers\faculty_common.py:from fastapi import Depends, HTTPException
+app\routers\faculty_common.py:from sqlalchemy.orm import Session
+app\routers\faculty_common.py:from app import models
+app\routers\faculty_common.py:from app.database import get_db
+app\routers\faculty_common.py:from .auth import get_current_user
+app\routers\faculty_complaints.py:import re
+app\routers\faculty_complaints.py:import uuid
+app\routers\faculty_complaints.py:from datetime import datetime, timedelta, timezone
+app\routers\faculty_complaints.py:from pathlib import Path
+app\routers\faculty_complaints.py:from typing import Optional
+app\routers\faculty_complaints.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\faculty_complaints.py:from fastapi.responses import FileResponse
+app\routers\faculty_complaints.py:from sqlalchemy.orm import Session
+app\routers\faculty_complaints.py:from app import models, schemas
+app\routers\faculty_complaints.py:from app.database import get_db
+app\routers\faculty_complaints.py:from app.notify import notify
+app\routers\faculty_complaints.py:from .faculty_common import faculty_info, norm, require_faculty
+app\routers\faculty_dashboard.py:from fastapi import APIRouter, Depends
+app\routers\faculty_dashboard.py:from sqlalchemy.orm import Session
+app\routers\faculty_dashboard.py:from app import models
+app\routers\faculty_dashboard.py:from app.database import get_db
+app\routers\faculty_dashboard.py:from .faculty_common import faculty_info, norm, require_faculty, students_by_class
+app\routers\faculty_dashboard.py:from .faculty_attendance import pending_today
+app\routers\faculty_dashboard.py:from .faculty_assignments import pending_grading
+app\routers\faculty_examcopies.py:import uuid
+app\routers\faculty_examcopies.py:from typing import Optional
+app\routers\faculty_examcopies.py:from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
+app\routers\faculty_examcopies.py:from fastapi.responses import FileResponse
+app\routers\faculty_examcopies.py:from sqlalchemy.orm import Session
+app\routers\faculty_examcopies.py:from .. import models
+app\routers\faculty_examcopies.py:from ..database import get_db
+app\routers\faculty_examcopies.py:from ..notify import notify
+app\routers\faculty_examcopies.py:from ..schemas import FacultyExamCopyVisibilityIn
+app\routers\faculty_examcopies.py:from .faculty_attendance import _students
+app\routers\faculty_examcopies.py:from .faculty_common import my_assignment, norm, require_faculty
+app\routers\faculty_examcopies.py:from .faculty_uploads import path_of, read_upload, remove, store
+app\routers\faculty_exams.py:import csv
+app\routers\faculty_exams.py:import io
+app\routers\faculty_exams.py:import uuid
+app\routers\faculty_exams.py:from datetime import datetime, timezone
+app\routers\faculty_exams.py:from typing import Optional
+app\routers\faculty_exams.py:from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+app\routers\faculty_exams.py:from fastapi.responses import FileResponse, Response
+app\routers\faculty_exams.py:from sqlalchemy.orm import Session
+app\routers\faculty_exams.py:from .. import models
+app\routers\faculty_exams.py:from ..database import get_db
+app\routers\faculty_exams.py:from ..notify import notify
+app\routers\faculty_exams.py:from ..schemas import (
+app\routers\faculty_exams.py:from .faculty_attendance import _students
+app\routers\faculty_exams.py:from .faculty_common import my_assignment, norm, require_faculty
+app\routers\faculty_exams.py:from .faculty_uploads import path_of, read_upload, remove, store
+app\routers\faculty_face.py:import json
+app\routers\faculty_face.py:import math
+app\routers\faculty_face.py:import uuid
+app\routers\faculty_face.py:from typing import Optional
+app\routers\faculty_face.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\faculty_face.py:from sqlalchemy import func
+app\routers\faculty_face.py:from sqlalchemy.orm import Session
+app\routers\faculty_face.py:from .. import models
+app\routers\faculty_face.py:from ..database import get_db
+app\routers\faculty_face.py:from ..schemas import FacultyFaceEnrollIn, FacultyFaceMatchIn
+app\routers\faculty_face.py:from .faculty_common import my_assignment, require_faculty
+app\routers\faculty_face.py:from .faculty_attendance import _students
+app\routers\faculty_hostel.py:import uuid
+app\routers\faculty_hostel.py:from datetime import datetime, timedelta, timezone
+app\routers\faculty_hostel.py:from typing import Optional
+app\routers\faculty_hostel.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\faculty_hostel.py:from pydantic import BaseModel
+app\routers\faculty_hostel.py:from sqlalchemy import func
+app\routers\faculty_hostel.py:from sqlalchemy.orm import Session
+app\routers\faculty_hostel.py:from .. import models
+app\routers\faculty_hostel.py:from ..database import get_db
+app\routers\faculty_hostel.py:from ..schemas import WardenHostelIn, WardenRoomIn, WardenRoomUpdateIn
+app\routers\faculty_hostel.py:from ..security import verify_password
+app\routers\faculty_hostel.py:from .faculty_common import require_faculty
+app\routers\faculty_hostel.py:from .warden_common import require_warden, DEMO_OPEN_GATE
+app\routers\faculty_marks.py:import csv
+app\routers\faculty_marks.py:import io
+app\routers\faculty_marks.py:import re
+app\routers\faculty_marks.py:import uuid
+app\routers\faculty_marks.py:from datetime import datetime, timezone
+app\routers\faculty_marks.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\faculty_marks.py:from fastapi.responses import Response
+app\routers\faculty_marks.py:from sqlalchemy import func
+app\routers\faculty_marks.py:from sqlalchemy.orm import Session
+app\routers\faculty_marks.py:from app import models, schemas
+app\routers\faculty_marks.py:from app.database import get_db
+app\routers\faculty_marks.py:from app.notify import notify
+app\routers\faculty_marks.py:from .faculty_common import my_assignment, norm, require_faculty, students_by_class
+app\routers\faculty_materials.py:import re
+app\routers\faculty_materials.py:import uuid
+app\routers\faculty_materials.py:from pathlib import Path
+app\routers\faculty_materials.py:from typing import Optional
+app\routers\faculty_materials.py:from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+app\routers\faculty_materials.py:from fastapi.responses import FileResponse
+app\routers\faculty_materials.py:from sqlalchemy.orm import Session
+app\routers\faculty_materials.py:from .. import models
+app\routers\faculty_materials.py:from ..database import get_db
+app\routers\faculty_materials.py:from ..notify import notify
+app\routers\faculty_materials.py:from ..schemas import FacultyMaterialUpdateIn
+app\routers\faculty_materials.py:from .faculty_attendance import _students
+app\routers\faculty_materials.py:from .faculty_common import my_assignment, norm, require_faculty
+app\routers\faculty_mentor.py:import uuid
+app\routers\faculty_mentor.py:from datetime import date, datetime, timedelta, timezone
+app\routers\faculty_mentor.py:from pathlib import Path
+app\routers\faculty_mentor.py:from typing import Optional
+app\routers\faculty_mentor.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\faculty_mentor.py:from fastapi.responses import FileResponse
+app\routers\faculty_mentor.py:from sqlalchemy import func
+app\routers\faculty_mentor.py:from sqlalchemy.orm import Session
+app\routers\faculty_mentor.py:from app import models, schemas
+app\routers\faculty_mentor.py:from app.database import get_db
+app\routers\faculty_mentor.py:from app.notify import notify
+app\routers\faculty_mentor.py:from .faculty_common import require_faculty
+app\routers\faculty_notices.py:import uuid
+app\routers\faculty_notices.py:from datetime import date, datetime, time, timezone
+app\routers\faculty_notices.py:from typing import Optional
+app\routers\faculty_notices.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\faculty_notices.py:from sqlalchemy import func
+app\routers\faculty_notices.py:from sqlalchemy.orm import Session
+app\routers\faculty_notices.py:from app import models, schemas
+app\routers\faculty_notices.py:from app.database import get_db
+app\routers\faculty_notices.py:from app.notify import notify
+app\routers\faculty_notices.py:from .faculty_common import faculty_info, my_assignment, norm, require_faculty, students_by_class
+app\routers\faculty_planner.py:import csv
+app\routers\faculty_planner.py:import hashlib
+app\routers\faculty_planner.py:import io
+app\routers\faculty_planner.py:import re
+app\routers\faculty_planner.py:import uuid
+app\routers\faculty_planner.py:from datetime import date, datetime
+app\routers\faculty_planner.py:from typing import Optional
+app\routers\faculty_planner.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\faculty_planner.py:from fastapi.responses import Response
+app\routers\faculty_planner.py:from sqlalchemy.orm import Session
+app\routers\faculty_planner.py:from .. import models
+app\routers\faculty_planner.py:from ..database import get_db
+app\routers\faculty_planner.py:from ..schemas import FacultyPlanLinkIn, FacultyPlanTopicsIn, FacultyPlanUnitIn
+app\routers\faculty_planner.py:from .faculty_attendance import _class_out, _safe
+app\routers\faculty_planner.py:from .faculty_common import my_assignment, norm, require_faculty
+app\routers\faculty_planner.py:from .faculty_qr import IST
+app\routers\faculty_profile.py:import uuid
+app\routers\faculty_profile.py:from datetime import datetime, timezone
+app\routers\faculty_profile.py:from pathlib import Path
+app\routers\faculty_profile.py:from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+app\routers\faculty_profile.py:from fastapi.responses import FileResponse
+app\routers\faculty_profile.py:from sqlalchemy.orm import Session
+app\routers\faculty_profile.py:from app import models, schemas
+app\routers\faculty_profile.py:from app.database import get_db
+app\routers\faculty_profile.py:from .faculty_common import faculty_info, require_faculty
+app\routers\faculty_qr.py:import hashlib
+app\routers\faculty_qr.py:import hmac
+app\routers\faculty_qr.py:import math
+app\routers\faculty_qr.py:import secrets
+app\routers\faculty_qr.py:import time
+app\routers\faculty_qr.py:import uuid
+app\routers\faculty_qr.py:from datetime import datetime, timedelta, timezone
+app\routers\faculty_qr.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\faculty_qr.py:from sqlalchemy import func
+app\routers\faculty_qr.py:from sqlalchemy.orm import Session
+app\routers\faculty_qr.py:from .. import models
+app\routers\faculty_qr.py:from ..database import get_db
+app\routers\faculty_qr.py:from ..schemas import FacultyQrStartIn
+app\routers\faculty_qr.py:from .faculty_attendance import _students
+app\routers\faculty_qr.py:from .faculty_common import my_assignment, norm, require_faculty
+app\routers\faculty_taskfiles.py:import uuid
+app\routers\faculty_taskfiles.py:from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+app\routers\faculty_taskfiles.py:from fastapi.responses import FileResponse
+app\routers\faculty_taskfiles.py:from sqlalchemy.orm import Session
+app\routers\faculty_taskfiles.py:from .. import models
+app\routers\faculty_taskfiles.py:from ..database import get_db
+app\routers\faculty_taskfiles.py:from ..notify import notify
+app\routers\faculty_taskfiles.py:from .faculty_attendance import _students
+app\routers\faculty_taskfiles.py:from .faculty_common import my_assignment, norm, require_faculty
+app\routers\faculty_taskfiles.py:from .faculty_materials import EXTS
+app\routers\faculty_taskfiles.py:from .faculty_uploads import path_of, read_upload, remove, store
+app\routers\faculty_timetable.py:import re
+app\routers\faculty_timetable.py:from datetime import date, datetime
+app\routers\faculty_timetable.py:from typing import Optional
+app\routers\faculty_timetable.py:from fastapi import APIRouter, Depends, Query
+app\routers\faculty_timetable.py:from sqlalchemy.orm import Session
+app\routers\faculty_timetable.py:from .. import models
+app\routers\faculty_timetable.py:from ..database import get_db
+app\routers\faculty_timetable.py:from .faculty_common import norm, require_faculty, sem_num
+app\routers\faculty_timetable.py:from .faculty_qr import IST
+app\routers\faculty_uploads.py:import re
+app\routers\faculty_uploads.py:import uuid
+app\routers\faculty_uploads.py:from pathlib import Path
+app\routers\faculty_uploads.py:from fastapi import HTTPException, UploadFile
+app\routers\faculty_uploads.py:from .faculty_materials import EXTS, _sig_ok  # noqa: F401  (EXTS dusre files bhi use karti hain)
+app\routers\fees.py:import os
+app\routers\fees.py:import uuid
+app\routers\fees.py:from collections import defaultdict
+app\routers\fees.py:from datetime import date, timedelta
+app\routers\fees.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\fees.py:from sqlalchemy.orm import Session
+app\routers\fees.py:from app.database import get_db
+app\routers\fees.py:from app import models, schemas
+app\routers\fees.py:from app.routers.auth import get_current_user
+app\routers\fees.py:from app.routers.student import _require_student
+app\routers\fees.py:from app.routers.timetable import _class_filter, _norm
+app\routers\gallery.py:import os
+app\routers\gallery.py:import textwrap
+app\routers\gallery.py:import uuid
+app\routers\gallery.py:from collections import defaultdict
+app\routers\gallery.py:from datetime import date, timedelta
+app\routers\gallery.py:from pathlib import Path
+app\routers\gallery.py:from xml.sax.saxutils import escape
+app\routers\gallery.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\gallery.py:from fastapi.responses import FileResponse, Response
+app\routers\gallery.py:from sqlalchemy.orm import Session
+app\routers\gallery.py:from app.database import get_db
+app\routers\gallery.py:from app import models, schemas
+app\routers\gallery.py:from app.routers.auth import get_current_user
+app\routers\hostel.py:import os
+app\routers\hostel.py:import re
+app\routers\hostel.py:import uuid
+app\routers\hostel.py:from datetime import date, datetime, time, timedelta
+app\routers\hostel.py:from pathlib import Path
+app\routers\hostel.py:from typing import List, Optional
+app\routers\hostel.py:from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+app\routers\hostel.py:from fastapi.responses import FileResponse
+app\routers\hostel.py:from sqlalchemy import func
+app\routers\hostel.py:from sqlalchemy.orm import Session
+app\routers\hostel.py:from .. import models, schemas
+app\routers\hostel.py:from ..database import get_db
+app\routers\hostel.py:from .auth import get_current_user
+app\routers\hostel.py:from .student import _require_student
+app\routers\leave.py:import os
+app\routers\leave.py:import uuid
+app\routers\leave.py:from datetime import date, datetime, timedelta
+app\routers\leave.py:from pathlib import Path
+app\routers\leave.py:from typing import Optional
+app\routers\leave.py:from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+app\routers\leave.py:from fastapi.responses import FileResponse
+app\routers\leave.py:from sqlalchemy.orm import Session
+app\routers\leave.py:from .. import models, schemas
+app\routers\leave.py:from ..database import get_db
+app\routers\leave.py:from .auth import get_current_user
+app\routers\leave.py:from .student import _require_student
+app\routers\library.py:import os
+app\routers\library.py:import re
+app\routers\library.py:import uuid
+app\routers\library.py:from datetime import date, timedelta
+app\routers\library.py:from pathlib import Path
+app\routers\library.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\library.py:from fastapi.responses import FileResponse
+app\routers\library.py:from sqlalchemy import func
+app\routers\library.py:from sqlalchemy.orm import Session
+app\routers\library.py:from app.database import get_db
+app\routers\library.py:from app import models, schemas
+app\routers\library.py:from app.pdf_utils import text_pdf
+app\routers\library.py:from app.routers.auth import get_current_user
+app\routers\library.py:from app.routers.student import _require_student
+app\routers\mentor.py:import os
+app\routers\mentor.py:import uuid
+app\routers\mentor.py:from collections import defaultdict
+app\routers\mentor.py:from datetime import date, datetime, time, timedelta, timezone
+app\routers\mentor.py:from pathlib import Path
+app\routers\mentor.py:from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+app\routers\mentor.py:from fastapi.responses import FileResponse
+app\routers\mentor.py:from sqlalchemy import func
+app\routers\mentor.py:from sqlalchemy.orm import Session
+app\routers\mentor.py:from app.database import get_db
+app\routers\mentor.py:from app import models, schemas
+app\routers\mentor.py:from app.notify import notify
+app\routers\mentor.py:from app.pdf_utils import text_pdf
+app\routers\mentor.py:from app.routers.auth import get_current_user
+app\routers\mentor.py:from app.routers.results import grade_for, PASS_MARKS
+app\routers\mentor.py:from app.routers.student import _require_student
+app\routers\notices.py:import os
+app\routers\notices.py:import uuid
+app\routers\notices.py:from datetime import date, time, timedelta
+app\routers\notices.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\notices.py:from sqlalchemy import func, or_
+app\routers\notices.py:from sqlalchemy.orm import Session
+app\routers\notices.py:from app.database import get_db
+app\routers\notices.py:from app import models, schemas
+app\routers\notices.py:from app.routers.auth import get_current_user
+app\routers\notices.py:from app.routers.student import _require_student
+app\routers\notices.py:from app.routers.timetable import _norm
+app\routers\notifications.py:import uuid
+app\routers\notifications.py:from datetime import datetime, timedelta, timezone
+app\routers\notifications.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\notifications.py:from sqlalchemy import func
+app\routers\notifications.py:from sqlalchemy.orm import Session
+app\routers\notifications.py:from app.database import get_db
+app\routers\notifications.py:from app import models, schemas
+app\routers\notifications.py:from app.notify import notify
+app\routers\notifications.py:from app.routers.auth import get_current_user
+app\routers\notifications.py:from app.routers.student import _require_student
+app\routers\payments.py:import base64
+app\routers\payments.py:import hashlib
+app\routers\payments.py:import hmac
+app\routers\payments.py:import json
+app\routers\payments.py:import os
+app\routers\payments.py:import urllib.request
+app\routers\payments.py:import uuid
+app\routers\payments.py:from datetime import date, datetime, timezone
+app\routers\payments.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\payments.py:from sqlalchemy import func
+app\routers\payments.py:from sqlalchemy.orm import Session
+app\routers\payments.py:from app.database import get_db
+app\routers\payments.py:from app import models, schemas
+app\routers\payments.py:from app.routers.auth import get_current_user
+app\routers\payments.py:from app.routers.library import FINE_PER_DAY, _late_days
+app\routers\payments.py:from app.routers.student import _require_student
+app\routers\payments.py:from app.routers.timetable import _class_filter
+app\routers\photo.py:import os
+app\routers\photo.py:import uuid
+app\routers\photo.py:from pathlib import Path
+app\routers\photo.py:from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+app\routers\photo.py:from fastapi.responses import FileResponse
+app\routers\photo.py:from sqlalchemy.orm import Session
+app\routers\photo.py:from app.database import get_db
+app\routers\photo.py:from app import models
+app\routers\photo.py:from app.routers.auth import get_current_user
+app\routers\photo.py:from app.routers.student import _require_student
+app\routers\placement.py:import html
+app\routers\placement.py:import json
+app\routers\placement.py:import os
+app\routers\placement.py:import re
+app\routers\placement.py:import uuid
+app\routers\placement.py:import zipfile
+app\routers\placement.py:from collections import defaultdict
+app\routers\placement.py:from datetime import date, datetime, time, timedelta, timezone
+app\routers\placement.py:from pathlib import Path
+app\routers\placement.py:from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+app\routers\placement.py:from fastapi.responses import FileResponse
+app\routers\placement.py:from sqlalchemy.orm import Session
+app\routers\placement.py:from app.database import get_db
+app\routers\placement.py:from app import models, schemas
+app\routers\placement.py:from app.routers.auth import get_current_user
+app\routers\placement.py:from app.routers.student import _require_student
+app\routers\placement.py:from app.routers.timetable import _norm
+app\routers\placement.py:from app.routers.results import grade_for, PASS_MARKS
+app\routers\qr_attendance.py:import base64
+app\routers\qr_attendance.py:import io
+app\routers\qr_attendance.py:import os
+app\routers\qr_attendance.py:import re
+app\routers\qr_attendance.py:import secrets
+app\routers\qr_attendance.py:from datetime import date, datetime, timedelta
+app\routers\qr_attendance.py:import qrcode
+app\routers\qr_attendance.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\qr_attendance.py:from sqlalchemy import Boolean, DateTime
+app\routers\qr_attendance.py:from sqlalchemy.exc import IntegrityError
+app\routers\qr_attendance.py:from sqlalchemy.orm import Session
+app\routers\qr_attendance.py:from .. import models, schemas
+app\routers\qr_attendance.py:from ..database import get_db
+app\routers\qr_attendance.py:from .auth import get_current_user
+app\routers\qr_attendance.py:from .student import _require_student
+app\routers\results.py:import os
+app\routers\results.py:import random
+app\routers\results.py:from collections import defaultdict
+app\routers\results.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\results.py:from sqlalchemy.orm import Session
+app\routers\results.py:from app.database import get_db
+app\routers\results.py:from app import models, schemas
+app\routers\results.py:from app.routers.auth import get_current_user
+app\routers\results.py:from app.routers.student import _require_student
+app\routers\student.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\student.py:from sqlalchemy.orm import Session
+app\routers\student.py:from app.database import get_db
+app\routers\student.py:from app import models, schemas
+app\routers\student.py:from app.routers.auth import get_current_user
+app\routers\student_common.py:from fastapi import Depends, HTTPException
+app\routers\student_common.py:from app import models
+app\routers\student_common.py:from app.routers.auth import get_current_user
+app\routers\student_exams.py:import uuid
+app\routers\student_exams.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\student_exams.py:from fastapi.responses import FileResponse
+app\routers\student_exams.py:from sqlalchemy import func
+app\routers\student_exams.py:from sqlalchemy.orm import Session
+app\routers\student_exams.py:from .. import models
+app\routers\student_exams.py:from ..database import get_db
+app\routers\student_exams.py:from .faculty_common import norm, sem_num
+app\routers\student_exams.py:from .faculty_uploads import path_of
+app\routers\student_exams.py:from .student_common import get_current_student
+app\routers\student_files.py:import uuid
+app\routers\student_files.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\student_files.py:from fastapi.responses import FileResponse
+app\routers\student_files.py:from sqlalchemy.orm import Session
+app\routers\student_files.py:from ..database import get_db
+app\routers\student_files.py:from .faculty_common import norm, sem_num
+app\routers\student_files.py:from .faculty_examcopies import C as ExamCopy, FOLDER as COPY_FOLDER
+app\routers\student_files.py:from .faculty_taskfiles import F as TaskFile, FOLDER as TASK_FOLDER
+app\routers\student_files.py:from .faculty_uploads import path_of
+app\routers\student_files.py:from .student_common import get_current_student
+app\routers\student_materials.py:from typing import Optional
+app\routers\student_materials.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\student_materials.py:from fastapi.responses import FileResponse
+app\routers\student_materials.py:from sqlalchemy.orm import Session
+app\routers\student_materials.py:from .. import models
+app\routers\student_materials.py:from ..database import get_db
+app\routers\student_materials.py:from .faculty_common import norm, sem_num
+app\routers\student_materials.py:from .faculty_materials import CATEGORIES, M, file_path, material_out
+app\routers\student_materials.py:from .student_common import get_current_student  # <-- ISE APNE PROJECT KE HISAAB SE BADLO
+app\routers\student_qr_scan.py:import uuid
+app\routers\student_qr_scan.py:from datetime import datetime, timezone
+app\routers\student_qr_scan.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\student_qr_scan.py:from sqlalchemy.exc import IntegrityError
+app\routers\student_qr_scan.py:from sqlalchemy.orm import Session
+app\routers\student_qr_scan.py:from .. import models
+app\routers\student_qr_scan.py:from ..database import get_db
+app\routers\student_qr_scan.py:from ..schemas import StudentQrScanIn
+app\routers\student_qr_scan.py:from .faculty_common import norm, sem_num
+app\routers\student_qr_scan.py:from .faculty_qr import Q, S, code_ok, dist_m, is_active, now_utc
+app\routers\student_qr_scan.py:from .student_common import get_current_student
+app\routers\syllabus.py:import os
+app\routers\syllabus.py:import re
+app\routers\syllabus.py:from collections import defaultdict
+app\routers\syllabus.py:import uuid
+app\routers\syllabus.py:from fastapi import APIRouter, Depends, HTTPException, Query
+app\routers\syllabus.py:from fastapi.responses import Response
+app\routers\syllabus.py:from app.pdf_utils import syllabus_pdf
+app\routers\syllabus.py:from sqlalchemy import func
+app\routers\syllabus.py:from sqlalchemy.orm import Session
+app\routers\syllabus.py:from app.database import get_db
+app\routers\syllabus.py:from app import models, schemas
+app\routers\syllabus.py:from app.routers.auth import get_current_user
+app\routers\syllabus.py:from app.routers.student import _require_student
+app\routers\syllabus.py:from app.routers.timetable import _norm
+app\routers\timetable.py:import os
+app\routers\timetable.py:from datetime import date, time, timedelta
+app\routers\timetable.py:from fastapi import APIRouter, Depends, HTTPException
+app\routers\timetable.py:from sqlalchemy import func
+app\routers\timetable.py:from sqlalchemy.orm import Session
+app\routers\timetable.py:from app.database import get_db
+app\routers\timetable.py:from app import models, schemas
+app\routers\timetable.py:from app.routers.auth import get_current_user
+app\routers\timetable.py:from app.routers.student import _require_student
+app\routers\warden_common.py:from fastapi import Depends, HTTPException
+app\routers\warden_common.py:from sqlalchemy.orm import Session
+app\routers\warden_common.py:from .. import models
+app\routers\warden_common.py:from ..database import get_db
+app\routers\warden_common.py:from .auth import get_current_user
+app\routers\warden_common.py:from .faculty_common import require_faculty
+app\routers\warden_common.py:from datetime import datetime, timezone
+app\schemas.py:import datetime as dt
+app\schemas.py:from datetime import time as dtime
+app\schemas.py:from pydantic import BaseModel, Field , field_validator
+app\schemas.py:from app.models import RoleEnum
+app\schemas.py:from typing import Optional
+app\schemas.py:from typing import List, Dict
+app\schemas.py:from datetime import date, datetime
+app\schemas.py:import re
+app\schemas.py:from pydantic import BaseModel, field_validator
+app\schemas.py:from typing import ClassVar
+app\schemas.py:import re as _re
+app\security.py:import os
+app\security.py:import secrets
+app\security.py:import string
+app\security.py:from datetime import datetime, timedelta
+app\security.py:from jose import jwt, JWTError
+app\security.py:from passlib.context import CryptContext
+app\security.py:from dotenv import load_dotenv

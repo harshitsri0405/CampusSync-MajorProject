@@ -13,3 +13,7 @@ pillow
 openpyxl
 qrcode
 pypdf
+numpy
+pandas
+scikit-learn
+scipy
