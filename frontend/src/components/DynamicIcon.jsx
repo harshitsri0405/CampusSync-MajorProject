@@ -11,6 +11,7 @@ import {
   Globe,
   Mail,
   Phone,
+    HeartHandshake,
 } from 'lucide-react'
 
 const REGISTRY = {
@@ -26,6 +27,7 @@ const REGISTRY = {
   Globe,
   Mail,
   Phone,
+    HeartHandshake,
 }
 
 export default function DynamicIcon({ name, ...props }) {

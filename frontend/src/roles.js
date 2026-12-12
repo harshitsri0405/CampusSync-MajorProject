@@ -66,28 +66,27 @@ export const ROLES = {
     ],
     backendFields: ['name', 'college_id'],
   },
-  hostel: {
-    key: 'hostel',
-    wing: 'Hostel',
-    setupLabel: 'Hostel Account Setup',
-    description: 'Manage hostel facilities & services',
+  parent: {
+    key: 'parent',
+    wing: 'Parent',
+    setupLabel: 'Parent Account Setup',
+    description: "Track your ward's progress & updates",
     accent: '#F97316',
     tint: '#FFF4EC',
-    icon: 'Building2',
-    usernameField: 'faculty_id',
-    usernameLabel: 'Warden Staff ID',
-    detailsTitle: 'Hostel & Warden Details',
-    detailsIcon: 'Building2',
+    icon: 'HeartHandshake',
+    usernameField: 'college_id',
+    usernameLabel: "Ward's College ID",
+    detailsTitle: 'Parent & Ward Details',
+    detailsIcon: 'HeartHandshake',
     detailsFields: [
-      { name: 'warden_name', label: 'Warden Name', placeholder: 'Enter warden name', icon: 'User' },
-      { name: 'faculty_id', label: 'Warden Staff ID', placeholder: 'Enter warden staff ID', icon: 'Hash' },
-      { name: 'hostel_name', label: 'Hostel Name', placeholder: 'Enter hostel name', icon: 'Building2' },
+      { name: 'parent_name', label: 'Parent Name', placeholder: 'Enter parent or guardian name', icon: 'User' },
+      { name: 'college_id', label: "Ward's College ID", placeholder: "Enter your ward's college ID", icon: 'Hash' },
     ],
-    backendFields: ['warden_name', 'faculty_id', 'hostel_name'],
+    backendFields: ['parent_name', 'college_id'],
   },
 }
 
-export const ROLE_ORDER = ['admin', 'faculty', 'student', 'hostel']
+export const ROLE_ORDER = ['admin', 'faculty', 'student', 'parent']
 
 export function generatePassword(length = 12) {
   const chars =
