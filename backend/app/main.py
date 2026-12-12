@@ -18,7 +18,7 @@ from app.routers import admin_faculty
 from app.routers import admin_students
 from app.routers import admin_academic
 from app.routers import admin_timetable
-
+from sqlalchemy import text
 
 
 app = FastAPI(title="CampusSync API", version="0.1.0")
@@ -36,6 +36,16 @@ app.add_middleware(
 def on_startup():
     # Creates tables if they don't exist yet. Swap for Alembic migrations later.
     Base.metadata.create_all(bind=engine)
+    _ensure_parent_role()
+
+
+def _ensure_parent_role():
+    """Adds 'parent' to the Postgres role enum if it is missing. Additive only: nothing is removed or changed."""
+    try:
+        with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:
+            conn.execute(text("ALTER TYPE roleenum ADD VALUE IF NOT EXISTS 'parent'"))
+    except Exception as exc:
+        print("Could not add the parent role to the enum:", exc)
 
 
 @app.get("/api/health")
@@ -184,3 +194,7 @@ app.include_router(faculty_analytics.router)
 from .routers import admin_wardens, faculty_hostel
 app.include_router(admin_wardens.router)
 app.include_router(faculty_hostel.router)
+
+from app.routers import parent_portal, admin_parent_links
+app.include_router(parent_portal.router)
+app.include_router(admin_parent_links.router)

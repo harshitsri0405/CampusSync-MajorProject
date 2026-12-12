@@ -16,7 +16,7 @@ class RoleEnum(str, enum.Enum):
     faculty = "faculty"
     admin = "admin"
     hostel = "hostel"
-
+    parent = "parent"
 
 class User(Base):
     """Core auth identity. Every login (any of the 4 modules) is one row here.
@@ -47,6 +47,9 @@ class User(Base):
     )
     hostel_profile = relationship(
         "HostelProfile", back_populates="user", uselist=False, cascade="all, delete-orphan"
+    )
+    parent_profile = relationship(
+        "ParentProfile", back_populates="user", uselist=False, cascade="all, delete-orphan"
     )
 
 
@@ -1443,3 +1446,28 @@ class WardenSession(Base):
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     faculty_profile_id: Mapped[uuid.UUID] = mapped_column(unique=True, index=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+class ParentProfile(Base):
+    __tablename__ = "parent_profiles"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id"), unique=True, nullable=False)
+    parent_name = Column(String, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    user = relationship("User", back_populates="parent_profile")
+
+
+class ParentWardLink(Base):
+    """Links one parent account to one student. The parent sees data only when status is 'approved'."""
+
+    __tablename__ = "parent_ward_links"
+    __table_args__ = (UniqueConstraint("parent_profile_id", "student_profile_id", name="uq_parent_ward"),)
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    parent_profile_id = Column(UUID(as_uuid=True), ForeignKey("parent_profiles.id"), nullable=False, index=True)
+    student_profile_id = Column(UUID(as_uuid=True), ForeignKey("student_profiles.id"), nullable=False, index=True)
+    status = Column(String, nullable=False, default="pending")  # pending | approved | rejected
+    reviewed_by = Column(String, nullable=True)
+    reviewed_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)

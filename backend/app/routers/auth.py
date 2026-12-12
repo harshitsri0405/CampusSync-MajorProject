@@ -71,6 +71,27 @@ def register_hostel(payload: schemas.HostelRegister, db: Session = Depends(get_d
     token = create_access_token({"sub": user.username, "role": user.role.value})
     return schemas.TokenResponse(access_token=token, role=user.role, display_name=payload.warden_name)
 
+def _parent_username(college_id: str) -> str:
+    return f"parent:{college_id.strip()}"
+
+
+@router.post("/register/parent", response_model=schemas.TokenResponse)
+def register_parent(payload: schemas.ParentRegister, db: Session = Depends(get_db)):
+    cid = payload.college_id.strip()
+    student = db.query(models.StudentProfile).filter(models.StudentProfile.college_id == cid).first()
+    if not student:
+        raise HTTPException(status_code=404, detail="No student was found with this College ID.")
+    if db.query(models.User).filter(models.User.username == _parent_username(cid)).first():
+        raise HTTPException(status_code=400, detail="A parent account already exists for this College ID.")
+
+    user = _create_user_and_profile(db, models.RoleEnum.parent, _parent_username(cid), payload.password)
+    profile = models.ParentProfile(user_id=user.id, parent_name=payload.parent_name.strip())
+    db.add(profile)
+    db.flush()
+    db.add(models.ParentWardLink(parent_profile_id=profile.id, student_profile_id=student.id, status="pending"))
+    db.commit()
+    token = create_access_token({"sub": user.username, "role": user.role.value})
+    return schemas.TokenResponse(access_token=token, role=user.role, display_name=profile.parent_name)
 
 def _display_name_for(user: models.User) -> str:
     if user.role == models.RoleEnum.student and user.student_profile:
@@ -81,21 +102,28 @@ def _display_name_for(user: models.User) -> str:
         return user.admin_profile.college_name
     if user.role == models.RoleEnum.hostel and user.hostel_profile:
         return user.hostel_profile.warden_name
+    if user.role == models.RoleEnum.parent and user.parent_profile:
+        return user.parent_profile.parent_name
+    
     return user.username
 
 
 @router.post("/login", response_model=schemas.TokenResponse)
 def login(payload: schemas.LoginRequest, db: Session = Depends(get_db)):
+    uname = payload.username
+    if payload.role == models.RoleEnum.parent:
+        uname = _parent_username(payload.username)
+
     user = (
         db.query(models.User)
-        .filter(models.User.username == payload.username, models.User.role == payload.role)
+        .filter(models.User.username == uname, models.User.role == payload.role)
         .first()
     )
     if not user or not verify_password(payload.password, user.hashed_password):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials.")
 
     if str(user.is_active).lower() == "false":
-        raise HTTPException(status_code=403, detail="Aapka account block hai. Admin se sampark karo.")
+        raise HTTPException(status_code=403, detail="Your account is blocked. Please contact the administrator.")
     token = create_access_token({"sub": user.username, "role": user.role.value})
     return schemas.TokenResponse(access_token=token, role=user.role, display_name=_display_name_for(user))
 

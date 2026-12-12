@@ -3204,3 +3204,8 @@ class WardenRoomUpdateIn(BaseModel):
     capacity: int = Field(ge=1, le=6)
     is_active: bool = True
     notes: str = Field(default="", max_length=200)
+
+class ParentRegister(BaseModel):
+    parent_name: str = Field(min_length=2, max_length=120)
+    college_id: str = Field(min_length=1, max_length=40)  # the ward's College ID
+    password: str = Field(min_length=6)
