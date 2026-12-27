@@ -227,8 +227,7 @@ export default function ParentDashboard({ session, onLogout }) {
           {tab === 'results' && <ParentResults token={token} />}
           {tab === 'fees' && <ParentFees token={token} />}
           {tab === 'notices' && <ParentNotices token={token} />}
-          {tab === 'digest' && <ComingSoon label={current.label} />}
-
+          {tab === 'digest' && <ParentDigest token={token} />}
           <button
             onClick={onLogout}
             className="mt-8 flex items-center gap-2 text-sm font-medium text-slate-500 md:hidden"
