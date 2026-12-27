@@ -2,14 +2,16 @@ import { ROLES } from '../roles.js'
 import StudentDashboard from './StudentDashboard.jsx'
 import AdminDashboard from './AdminDashboard.jsx'
 import FacultyDashboard from './FacultyDashboard.jsx'
-
+import ParentDashboard from './ParentDashboard.jsx'
 
 export default function Dashboard({ session, onLogout }) {
   if (session.role === 'student') {
     return <StudentDashboard session={session} onLogout={onLogout} />
   }
   if (session.role === 'admin') return <AdminDashboard session={session} onLogout={onLogout} />
-if (session.role === 'faculty') return <FacultyDashboard session={session} onLogout={onLogout} />
+  if (session.role === 'faculty') return <FacultyDashboard session={session} onLogout={onLogout} />
+  if (session.role === 'parent') return <ParentDashboard session={session} onLogout={onLogout} />
+
   const role = ROLES[session.role]
 
   return (
@@ -25,9 +27,7 @@ if (session.role === 'faculty') return <FacultyDashboard session={session} onLog
           Welcome, {session.display_name}
         </h1>
         <p className="font-body text-ink/60 mt-2">
-          Only the {role.wing.toLowerCase()} module is unlocked for this account. This is where
-          its dashboard will live next — attendance, results, and the rest of the features
-          get built one at a time on top of this login.
+          Only the {role.wing.toLowerCase()} module is unlocked for this account.
         </p>
         <button
           onClick={onLogout}

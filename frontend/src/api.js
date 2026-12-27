@@ -1839,3 +1839,12 @@ export function facultyHostelUnlock(token, values) {
 export function facultyHostelLock(token) {
   return authedRequest('/faculty/hostel/lock', token, { method: 'POST' })
 }
+
+// ---------- Parent portal ----------
+export const parentWard = (token) => authedRequest('/parent/ward', token);
+export const parentOverview = (token) => authedRequest('/parent/overview', token);
+export const parentAttendance = (token) => authedRequest('/parent/attendance', token);
+export const parentResults = (token) => authedRequest('/parent/results', token);
+export const parentFees = (token) => authedRequest('/parent/fees', token);
+export const parentNotices = (token) => authedRequest('/parent/notices', token);
+export const parentDigest = (token) => authedRequest('/parent/digest', token);
