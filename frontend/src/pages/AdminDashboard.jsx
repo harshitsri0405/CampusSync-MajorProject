@@ -21,6 +21,8 @@ import AdminMentorPage from './AdminMentorPage.jsx'
 import AdminGalleryPage from './AdminGalleryPage.jsx'
 import AdminReportsPage from './AdminReportsPage.jsx'
 import AdminSettingsPage from './AdminSettingsPage.jsx'
+import AdminParentRequestsPage from './AdminParentRequestsPage.jsx'
+
 
 const VIEW_KEY = 'admin_view'
 
@@ -28,7 +30,7 @@ function ComingSoon({ title }) {
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-10 text-center max-w-xl mx-auto mt-6">
       <h2 className="font-display text-xl text-slate-900 mb-2">{title}</h2>
-      <p className="font-body text-sm text-slate-500">Ye section abhi ban raha hai - coming soon.</p>
+      <p className="font-body text-sm text-slate-500">This section is coming soon.</p>
     </div>
   )
 }
@@ -56,7 +58,8 @@ const PAGES = {
   gallery: AdminGalleryPage,
     reports: AdminReportsPage,
     settings: AdminSettingsPage,
-
+       students: AdminStudentsPage,
+  parents: AdminParentRequestsPage,
 
 }
 

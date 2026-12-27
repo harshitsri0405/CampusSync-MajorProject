@@ -2,7 +2,7 @@ import { useState } from 'react'
 import {
   Home, Landmark, Building2, GraduationCap, BookOpen, Users, ClipboardList, CalendarCheck, FileText,
   Clock, Wallet, FolderOpen, Bell, Images, AlertCircle, Briefcase, MessageCircle, BookMarked,
-  ShieldCheck, LogOut, Menu, X,
+  ShieldCheck, LogOut, Menu, X, HeartHandshake,
 } from 'lucide-react'
 
 export const ADMIN_NAV = [
@@ -27,8 +27,9 @@ export const ADMIN_NAV = [
   { key: 'gallery', label: 'Gallery', icon: Images },
   { key: 'reports', label: 'Reports', icon: FileText },
   { key: 'settings', label: 'System Settings', icon: ShieldCheck },
+  { key: 'students', label: 'Students', icon: ClipboardList },
+  { key: 'parents', label: 'Parent Requests', icon: HeartHandshake },
 ]
-
 export default function AdminLayout({ session, view, onNavigate, onLogout, children }) {
   const [open, setOpen] = useState(false)
   const current = ADMIN_NAV.find((n) => n.key === view) || ADMIN_NAV[0]

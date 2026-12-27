@@ -1848,3 +1848,11 @@ export const parentResults = (token) => authedRequest('/parent/results', token);
 export const parentFees = (token) => authedRequest('/parent/fees', token);
 export const parentNotices = (token) => authedRequest('/parent/notices', token);
 export const parentDigest = (token) => authedRequest('/parent/digest', token);
+
+// ---------- Admin: parent requests ----------
+export const adminParentLinks = (token, status = 'all') =>
+  authedRequest(`/admin/parent-links?status=${status}`, token);
+export const adminApproveParentLink = (token, id) =>
+  authedRequest(`/admin/parent-links/${id}/approve`, token, { method: 'POST' });
+export const adminRejectParentLink = (token, id) =>
+  authedRequest(`/admin/parent-links/${id}/reject`, token, { method: 'POST' });
